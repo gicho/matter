@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Simple wrapper around control.py to make shell scripting Matter devices extremely easy.
+# Usage:
+#   ./matter-plug on <node_id>
+#   ./matter-plug off <node_id>
+#   ./matter-plug toggle <node_id>
+#   ./matter-plug status <node_id>
+#   ./matter-plug list
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+PYTHON_SCRIPT="$SCRIPT_DIR/control.py"
+
+ACTION=$1
+NODE_ID=$2
+
+if [ -z "$ACTION" ]; then
+    echo "Usage: $0 <on|off|toggle|status|list> [node_id]"
+    exit 1
+fi
+
+if [ "$ACTION" != "list" ] && [ -z "$NODE_ID" ]; then
+    echo "Error: node_id is required for action '$ACTION'"
+    echo "Usage: $0 <on|off|toggle|status> <node_id>"
+    exit 1
+fi
+
+if [ "$ACTION" == "list" ]; then
+    python3 "$PYTHON_SCRIPT" --action list
+else
+    python3 "$PYTHON_SCRIPT" --action "$ACTION" --node "$NODE_ID"
+fi

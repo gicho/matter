@@ -1,0 +1,12 @@
+# Matter Smart Plug Control Scripts
+
+This directory contains the Python and shell scripts to control your OSRAM/Ledvance Matter smart plug from your Ubuntu PC.
+
+Please refer to the walkthrough for setup and execution instructions:
+- [walkthrough.md](walkthrough.md)
+
+## Files:
+*   `client.py` - Core Matter client wrapper API.
+*   `commission.py` - Connects the plug to the local server via setup code.
+*   `control.py` - Command-line script to toggle/on/off the plug.
+*   `matter-plug` - Shell wrapper script.
